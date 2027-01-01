@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// GitHub Pages user site: https://benjamintell007.github.io/
+// Served by GitHub Pages at https://benjamintell.com/
 export default defineConfig({
-  site: 'https://benjamintell007.github.io',
+  site: 'https://benjamintell.com',
 });

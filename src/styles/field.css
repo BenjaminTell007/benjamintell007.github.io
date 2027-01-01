@@ -1,0 +1,35 @@
+.field {
+  width:100%; display:block;
+  a { outline:none; }
+  .bag,.tag { stroke:#123e33; stroke-width:3; fill:#fff9e9; transition:fill .16s; }
+  .bag { fill:url(#bag); filter:drop-shadow(0 3px #123e33); }
+  .tag { stroke-width:1.5; filter:drop-shadow(0 2px 4px #103e3433); }
+  .glow,.lights { display:none; }
+  [data-night] & :is(.glow,.lights) { display:block; }
+  [data-night] & .lights { color:#fff7bc; filter:drop-shadow(0 0 9px #ffe794); }
+  .deck text { fill:#fffbee; font-size:25px; }
+  .deck:is(:hover,:focus-visible) circle { stroke:var(--gold); stroke-width:5; }
+  .mound > g { transform-origin:400px 395px; }
+  .baseball { fill:#fff9e9; stroke:#123e33; stroke-width:2; }
+  .mound text { font-size:20px; }
+  .mound:is(:hover,:focus-visible) .baseball { stroke:var(--gold); stroke-width:5; }
+  text { pointer-events:none; }
+  a text { font:bold 26px "DM Sans",sans-serif; fill:#103e34; }
+  a:is(:hover,:focus-visible,[aria-current]) :is(.bag,.tag) { fill:var(--gold); }
+  a:focus-visible .tag { stroke:white; stroke-width:5; }
+  .ball { filter:drop-shadow(0 5px 3px #102c2655); }
+  @media(prefers-reduced-motion:no-preference) and (hover:hover) {
+    a { transition:translate .15s; }
+    a:hover { translate:0 -4px; filter:drop-shadow(0 4px 3px #102c2644); }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .bag,.tag { transition:none; }
+  }
+  @media(max-width:800px) {
+    a text { font-size:30px; }
+    .mound > g { transform:scale(1.2); }
+    .mound text { font-size:20px; }
+    .deck text { font-size:28px; }
+    .tag { transform:scale(1.12,1.22); }
+  }
+}

@@ -1,0 +1,99 @@
+---
+import '../styles/field.css';
+import { sections } from '../data/content';
+
+const { ball } = Astro.props;
+const positions = {
+  first: [545,395,52,-68,'About Me'],
+  second: [400,250,0,-65,'Work'],
+  third: [255,395,-52,-68,'Projects'],
+  home: [400,540,0,67,'Contact'],
+};
+---
+<svg class="field" viewBox="0 0 800 680" role="group" aria-label="Select a base to explore">
+  <defs>
+    <pattern id="grain" width="31" height="29" patternUnits="userSpaceOnUse">
+      <path stroke="#fff" stroke-width="1.6" d="M2 5h2m14 4h3m-6 16h2M5 18h1m20 1h2"/>
+      <path stroke="#082a20" stroke-width="2" d="M8 8h2M18 16h2M3 24h3M24 3h1"/>
+    </pattern>
+    <linearGradient id="bag" x2="0" y2="1">
+      <stop stop-color="#fffef2"/><stop offset="1" stop-color="#e6dbc3"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fffad1" stop-opacity=".55"/><stop offset="1" stop-color="#fffad1" stop-opacity="0"/>
+    </radialGradient>
+    <g id="lights">
+      <path d="M-24 0H25" stroke="currentColor" stroke-width="9" stroke-dasharray="6 3"/>
+    </g>
+    <pattern id="grass" patternUnits="userSpaceOnUse" width="84" height="84" patternTransform="rotate(45)">
+      <rect width="84" height="84" fill="var(--grass,#37805b)"/>
+      <path fill="#fff" opacity=".065" d="M0 0h42v84H0zM0 0h84v42H0z" fill-rule="evenodd"/>
+    </pattern>
+    <path id="park" d="M37 223 Q25 209 40 194 A510 510 0 0 1 760 194 Q775 209 763 223 L459 604 Q400 674 341 604Z"/>
+    <g id="seats" fill="none" stroke="#99b5a0">
+      <path stroke-width="13" stroke-dasharray="3 4 3 4 3 4 3 4 3 4 3 11" d="M43 201 A505 505 0 0 1 757 201"/>
+      <path stroke-width="14" stroke-dasharray="3 4 3 4 3 4 3 4 3 4 3 11" d="M49 227L355 598Q400 651 445 598L751 227"/>
+    </g>
+  </defs>
+  <g aria-hidden="true">
+    <use href="#park" y="8" fill="#0a3029" stroke="#0a3029" stroke-width="17"/>
+    <use href="#park" fill="#164e42" stroke="#103e34" stroke-width="17"/>
+    <use href="#seats" opacity=".75"/>
+    <use href="#park" transform="translate(24 17) scale(.94)" fill="#bd6844" stroke="#f6ce65" stroke-width="4"/>
+    <path fill="url(#grass)" d="M77 217A461 461 0 0 1 723 217L440 569Q400 618 360 569Z"/>
+    <path fill="#cc8053" d="M400 206Q554 206 586 365L423 562Q400 585 377 562L214 365Q246 206 400 206"/>
+    <path fill="url(#grass)" d="M400 274L521 395L400 516L279 395Z"/>
+    <circle cx="400" cy="540" r="40" fill="#ce8051"/>
+    <use href="#park" fill="url(#grain)" opacity=".17"/>
+    {[-1,1].map(side => (
+      <g transform={`translate(${400+side*193} 94) rotate(${side*22})`}>
+        <circle class="glow" cy="62" r="116" fill="url(#glow)"/>
+        <use class="lights" href="#lights"/>
+      </g>
+    ))}
+    <g stroke="#fff8dd" fill="none" stroke-width="3">
+      <path d="M69 209L400 540L731 209"/>
+      <path d="M255 395L400 250L545 395" opacity=".7" stroke-dasharray="7 6"/>
+      <path d="M367 521h12v36h-12zM421 521h12v36h-12z" stroke-width="2"/>
+    </g>
+    <g fill="#fff7df" font-family="monospace" font-weight="bold" font-size="20" text-anchor="middle">
+      <text x="400" y="118">400</text>
+      <text transform="translate(152 202) rotate(-39)">330</text>
+      <text transform="translate(648 202) rotate(39)">330</text>
+    </g>
+  </g>
+  <a href="#off-field" aria-controls="off-field" class="mound" aria-label="Off the Field" aria-haspopup="dialog">
+    <g>
+      <circle cx="400" cy="395" r="60" fill="#c9764a"/>
+      <circle class="baseball" cx="400" cy="395" r="51"/>
+      <g fill="none" stroke="#c8402f">
+        <path stroke-width="2" d="M365 359Q400 376 435 359M365 431Q400 414 435 431"/>
+        <path stroke-width="8" stroke-dasharray="2 5" d="M365 359Q400 376 435 359M365 431Q400 414 435 431"/>
+      </g>
+      <text x="400" y="393" text-anchor="middle">Off the</text>
+      <text x="400" y="412" text-anchor="middle">Field</text>
+    </g>
+  </a>
+  <a href="#on-deck" aria-controls="on-deck" class="deck" aria-label="On Deck" aria-haspopup="dialog" transform="translate(598 557)">
+    <circle r="53" fill="var(--grass,#37805b)" stroke="var(--ink)" stroke-width="2"/>
+    <circle r="46" fill="none" stroke="#fffbee" stroke-width="3"/>
+    <text text-anchor="middle" y="-3">On</text>
+    <text text-anchor="middle" y="24">Deck</text>
+  </a>
+  {sections.map(s => {
+    const [x,y,dx,dy,label] = positions[s.id as keyof typeof positions];
+    return (
+      <a href={'#'+s.id} data-id={s.id} aria-label={s.base + ' · ' + s.title} transform={'translate('+x+' '+y+')'}>
+        <rect x="-48" y="-48" width="96" height="96" fill="transparent"/>
+        {s.id === 'home' ?
+          <path class="bag" d="M-21 -17H21V5L0 23L-21 5Z"/> :
+          <rect class="bag" x="-18" y="-18" width="36" height="36" transform="rotate(45)"/>}
+        <g transform={'translate('+dx+' '+dy+')'}>
+          <rect x="-76" y="-26" width="152" height="52" rx="12" class="tag"/>
+          <text text-anchor="middle" y="9">{label}</text>
+        </g>
+      </a>
+    );
+  })}
+  <image class="ball" href={ball} x="-21" y="-21" width="42" height="42" opacity="0" pointer-events="none" aria-hidden="true"/>
+</svg>

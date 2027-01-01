@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+dist/
+build/
+.next/
+.playwright-mcp/
+.astro/
+
+# Keep source presentations local, include only the website copies.
+/*.pptx
+!/public/research/abs-methods.pdf
+!/public/research/abs-slides.pdf
+!/public/research/ai-attention.pdf
+!/public/research/insider-slides.pdf

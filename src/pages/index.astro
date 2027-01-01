@@ -1,0 +1,504 @@
+---
+import "../styles/fonts.css";
+import { sections, offField, onDeck } from '../data/content';
+import Gallery from '../components/Gallery.astro';
+import Projects from '../components/ProjectCards.astro';
+import Experience from '../components/Experience.astro';
+import Field from '../components/Field.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ball = base + '/baseball.svg';
+const pageUrl = new URL(base + '/', Astro.site).href;
+const shareTitle = 'Ben Tell | Data Science @ University of Oregon';
+const description = 'Explore my work in sports analytics, quantitative finance and data science.';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        document.documentElement.toggleAttribute('data-night', localStorage.getItem('game') === 'night');
+      } catch {}
+    </script>
+    <title>Ben Tell</title>
+    <link rel="icon" href={ball} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:title" content={shareTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={pageUrl + 'share.jpg'} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ben Tell, Data Science at University of Oregon, beside an illustrated baseball field" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1><img src={ball} alt="" width="44" height="44" />Ben Tell</h1>
+        <p>Data Science @ University of Oregon</p>
+        <div class="socials">
+          <button id="theme" aria-label="Night game" title="Toggle night game">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+              <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+            </svg>
+          </button>
+          <a href="https://github.com/BenjaminTell007" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path id="github-mark" fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/benjamin-tell" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect width="24" height="24" rx="4" fill="currentColor" />
+              <text x="12" y="18" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="15" fill="var(--paper)">in</text>
+            </svg>
+          </a>
+          <a href="mailto:bct@uoregon.edu" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <g id="mail-mark" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <rect x="2" y="4.5" width="20" height="15" rx="2.5" />
+                <path d="M3 6.5l9 7 9-7" />
+              </g>
+            </svg>
+          </a>
+        </div>
+      </header>
+      <div class="layout">
+        <Field ball={ball} />
+        <div class="card" aria-live="polite">
+          {sections.map((s,i) => (
+            <section data-section={s.id} hidden={i !== 0} aria-label={s.title}>
+              <div class="strip">
+                <span>{s.base} {s.id === 'home' ? 'Plate' : 'Base'}</span>
+                <span>0{i+1} / 0{sections.length}</span>
+              </div>
+              <div class="copy">
+                <div class="intro">
+                  {s.id === 'first' && <img class="portrait" src={base + '/photos/ben-oregon.webp'} alt="Ben Tell at the University of Oregon" />}
+                  {s.id === 'home' && <img class="headshot" src={base + '/photos/ben-contact.webp'} alt="Ben Tell" loading="lazy" />}
+                  <h2>{s.title}</h2>
+                  {s.blurb && s.blurb.split('\n\n').map(paragraph => <p>{paragraph}</p>)}
+                </div>
+                {s.id === 'second' ? <Experience /> : s.id === 'third' ? <Projects /> : <>
+                  {s.id === 'home' ? (
+                    <div class="contacts">
+                      {s.items.map(item => (
+                        <a href={item.href}>
+                          <span class="icon" aria-hidden="true">
+                            {item.heading === 'LinkedIn' ? 'in' : (
+                              <svg viewBox="0 0 24 24"><use href={item.heading === 'GitHub' ? '#github-mark' : '#mail-mark'} /></svg>
+                            )}
+                          </span>
+                          <span class="who"><small>{item.heading}</small><b>{item.detail}</b></span>
+                          <span class="go" aria-hidden="true">↗</span>
+                        </a>
+                      ))}
+                    </div>
+                  ) : (
+                    <dl class="profile">
+                      {s.items.map(item => <div><dt>{item.heading}</dt><dd>{item.detail}</dd></div>)}
+                    </dl>
+                  )}
+                </>}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+      <nav aria-label="Sections">
+        {sections.map(s => (
+          <a href={'#'+s.id} data-id={s.id}><span>{s.base}</span>{s.title}</a>
+        ))}
+      </nav>
+    </main>
+    <dialog id="off-field" class="extra" aria-labelledby="off-title">
+      <form method="dialog"><h2 id="off-title">Off the Field</h2><button aria-label="Close">×</button></form>
+      <Gallery photos={offField} grid />
+    </dialog>
+    <dialog id="on-deck" class="extra" aria-labelledby="deck-title">
+      <form method="dialog"><h2 id="deck-title">On Deck</h2><button aria-label="Close">×</button></form>
+      {onDeck.map(([name,topic]) => <p><strong>{name}</strong><br/>{topic}</p>)}
+      <a href="#home">Have an idea or just want to say hi? Let’s connect →</a>
+    </dialog>
+    <script>
+      const theme = document.querySelector('#theme')!;
+      const root = document.documentElement;
+      theme.setAttribute('aria-pressed', String(root.hasAttribute('data-night')));
+      theme.addEventListener('click', () => {
+        const night = root.toggleAttribute('data-night');
+        theme.setAttribute('aria-pressed', String(night));
+        try { localStorage.setItem('game', night ? 'night' : 'day'); } catch {}
+      });
+      for (const link of document.querySelectorAll('.field [aria-controls]')) {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          const panel = document.getElementById(link.getAttribute('aria-controls')!) as HTMLDialogElement;
+          panel.showModal();
+          panel.scrollTop = 0;
+        });
+      }
+      const deck = document.querySelector<HTMLDialogElement>('#on-deck')!;
+      deck.querySelector('a')!.addEventListener('click', () => {
+        deck.close();
+        scrollToCard();
+      });
+      const links = document.querySelectorAll('[data-id]');
+      const panels = document.querySelectorAll<HTMLElement>('[data-section]');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const ball = document.querySelector<SVGImageElement>('.ball')!;
+      let current: HTMLElement | undefined;
+      let swapTimer: number | undefined;
+
+      function fly(from: string, to: string) {
+        const point = (id: string) => {
+          const base = document.querySelector<SVGAElement>(`.field [data-id="${id}"]`)!;
+          return base.transform.baseVal.getItem(0).matrix;
+        };
+        const start = point(from);
+        const end = point(to);
+        // Sample a shallow arc in the field's own coordinate system.
+        const frames = Array.from({length:21}, (_, i) => {
+          const t = i / 20;
+          const x = start.e + (end.e - start.e) * t;
+          const y = start.f + (end.f - start.f) * t - 220 * t * (1 - t);
+          return {
+            transform: `translate(${x}px, ${y}px) rotate(${360 * t}deg)`,
+            opacity: t === 0 || t === 1 ? 0 : 1
+          };
+        });
+        ball.animate(frames, {duration:400, easing:'ease-in-out'});
+      }
+
+      function showSection() {
+        const next = Array.from(panels).find(p => p.dataset.section === location.hash.slice(1)) ?? panels[0];
+        const id = next.dataset.section!;
+        clearTimeout(swapTimer);
+        ball.getAnimations().forEach(animation => animation.cancel());
+        current?.querySelector('.copy')?.getAnimations().forEach(animation => animation.cancel());
+        for (const link of links) {
+          if (link.getAttribute('data-id') === id) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+        const animate = current && current !== next && !reduced.matches;
+        const swap = () => {
+          for (const panel of panels) panel.hidden = panel !== next;
+          current = next;
+          if (animate) next.querySelector('.copy')!.animate([
+            {opacity:0, transform:'translateY(10px)'}, {opacity:1, transform:'none'}
+          ], {duration:250, easing:'ease-out'});
+        };
+        if (animate && current) {
+          fly(current.dataset.section!, id);
+          current.querySelector('.copy')!.animate([{opacity:1},{opacity:0}], 140);
+          swapTimer = window.setTimeout(swap, 140);
+        } else swap();
+      }
+
+      for (const picker of document.querySelectorAll('[data-picker]')) {
+        const choices = picker.querySelectorAll<HTMLButtonElement>('button');
+        for (const button of choices) {
+          button.addEventListener('click', () => {
+            for (const choice of choices) {
+              const active = choice === button;
+              choice.setAttribute('aria-pressed', String(active));
+              document.getElementById(choice.getAttribute('aria-controls')!)!.classList.toggle('active',active);
+            }
+            // Phones list every entry, so the buttons jump instead of switching.
+            if (matchMedia('(max-width:800px)').matches) {
+              document.getElementById(button.getAttribute('aria-controls')!)!
+                .scrollIntoView({behavior: reduced.matches ? 'auto' : 'smooth'});
+            }
+          });
+        }
+      }
+      for (const button of document.querySelectorAll('.read')) {
+        button.addEventListener('click', () => {
+          const story = document.getElementById(button.getAttribute('aria-controls')!) as HTMLDialogElement;
+          story.showModal();
+          story.scrollTop = 0;
+        });
+      }
+
+      function scrollToCard() {
+        if (matchMedia('(max-width:800px)').matches) document.querySelector('.card')?.scrollIntoView();
+      }
+      document.querySelector('nav')?.addEventListener('click', event => {
+        if (event.target instanceof Element && event.target.closest('a')) scrollToCard();
+      });
+      showSection();
+      window.addEventListener('hashchange', showSection);
+    </script>
+    <style is:global>
+      :root {
+        --ink:#113c32;
+        --paper:#f8f5e9;
+        --gold:#ffcf56;
+        --line:#ccd1bf;
+      }
+      :root[data-night] {
+        color-scheme:dark;
+        --paper:#091828;
+        --ink:#fff3d8;
+        --line:#365264;
+        --grass:#246751;
+      }
+      [data-night] body { background:radial-gradient(ellipse at 28% 40%,#173950,transparent 60%),var(--paper); }
+      [data-night] .card { background:#102638; box-shadow:0 12px 36px #030e193d; border-color:#426071; }
+      [data-night] .strip { background:#204356; color:var(--ink); }
+      [data-night] :is(dd,.copy p,dt) { color:#d2e4e5; }
+      [data-night] nav span { color:#103e34; }
+      [data-night] .moon,html:not([data-night]) .sun { display:none; }
+      #theme,dialog button { cursor:pointer; color:inherit; background:none; border:0; }
+      dialog { width:min(420px,91vw); border:2px solid; border-radius:12px; background:var(--paper); color:var(--ink); padding:28px; }
+      dialog::backdrop { background:#031a21aa; }
+      dialog h2 { font-size:34px; }
+      dialog button { float:right; font-size:26px; width:44px; height:44px; }
+      .extra { padding:0 clamp(16px,3vw,28px) 24px; max-height:90svh; overscroll-behavior:contain; }
+      .extra > form { display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; background:var(--paper); padding:14px 0; z-index:1; }
+      .extra > form button { border-radius:50%; border:1px solid var(--line); }
+      .extra > form button:hover { background:var(--gold); color:#103e34; }
+      #off-field { width:min(840px,94vw,1.6*(90svh - 224px) + 144px); }
+      #off-field > form { position:static; }
+      @media(max-width:680px),(max-height:520px) { #off-field { width:94vw; padding-bottom:14px; } #off-field > form { padding:8px 0; } }
+      #on-deck { width:min(490px,92vw); }
+      #on-deck p { margin:0 0 16px; }
+      #on-deck a { font-weight:bold; text-decoration:underline; text-underline-offset:4px; }
+      dialog p { padding-top:14px; border-top:1px solid var(--line); }
+      .contacts a { display:flex; align-items:center; gap:clamp(14px,1.4vw,20px); border-top:1px solid var(--line); padding:clamp(8px,2vh,20px) 0; }
+      .icon {
+        display:grid; place-items:center; flex:none; width:clamp(44px,7vh,58px); aspect-ratio:1; border-radius:50%;
+        background:color-mix(in srgb,var(--ink) 8%,transparent); font:700 clamp(20px,3vh,25px)/1 'DM Sans',sans-serif;
+        transition:background .18s,color .18s;
+      }
+      .icon svg { width:46%; }
+      .who { flex:1; min-width:0; }
+      .who small { display:block; font:600 12px/1.5 'IBM Plex Mono',monospace; letter-spacing:.04em; text-transform:uppercase; opacity:.8; }
+      .who b { font-size:clamp(16px,2.4vh,20px); line-height:1.3; text-decoration:underline transparent; text-decoration-thickness:2px; text-underline-offset:5px; transition:text-decoration-color .18s; }
+      .go { font-size:22px; line-height:1; transition:translate .18s; }
+      .contacts a:is(:hover,:focus-visible) .icon { background:var(--gold); color:#103e34; }
+      .contacts a:is(:hover,:focus-visible) b { text-decoration-color:var(--gold); }
+      @media(prefers-reduced-motion:no-preference) { .contacts a:hover .go { translate:4px -4px; } }
+      .tech { background:#e0ebdc; color:#103e34; display:inline-block; }
+      .tech { border-radius:4px; font-size:13px; padding:1px 6px; margin:2px 4px 0 0; }
+      @media(prefers-reduced-motion:no-preference) {
+        .layout { animation:arrive .45s ease-out; }
+        @keyframes arrive { from { opacity:0; transform:translateY(8px); } }
+      }
+      * { box-sizing:border-box; }
+      body {
+        margin:0;
+        color:var(--ink);
+        font:16px/1.5 'DM Sans',Arial,sans-serif;
+        background:var(--paper);
+      }
+      main {
+        width:min(91%,1440px);
+        margin:auto;
+        min-height:100svh;
+        display:flex;
+        flex-direction:column;
+      }
+      header,h1,.socials,nav,nav a,.strip { display:flex; align-items:center; }
+      header { padding:22px 0; border-bottom:2px solid; }
+      h1,h2 { font:bold 44px/1.05 'Fraunces',Georgia,serif; letter-spacing:-.05em; margin:0; }
+      h1 { gap:12px; font-style:italic; }
+      header p { border-left:1px solid #abb8a6; margin:0 0 0 26px; padding-left:26px; }
+      .socials { margin-left:auto; gap:5px; }
+      a { color:inherit; text-decoration:none; }
+      .socials a,#theme { display:grid; place-items:center; width:44px; height:44px; }
+      .socials a:hover,#theme:hover { color:#103e34; background:var(--gold); border-radius:50%; }
+      .socials svg { width:23px; }
+      .layout {
+        flex:1;
+        display:grid;
+        grid-template-columns:1.22fr 1fr;
+        align-items:center;
+        gap:5%;
+        padding:36px 0;
+      }
+      .card {
+        background:#fffdf6;
+        border:1px solid var(--line);
+        border-radius:10px;
+        overflow:hidden;
+        box-shadow:0 10px 30px #153c3212;
+      }
+      .strip,nav span,dt {
+        font:600 13px/1.4 'IBM Plex Mono',monospace;
+        text-transform:uppercase;
+        letter-spacing:.09em;
+      }
+      .strip {
+        background:var(--ink);
+        color:var(--paper);
+        justify-content:space-between;
+        padding:14px 7%;
+      }
+      .strip span:first-child::before {
+        content:'';
+        display:inline-block;
+        width:10px;
+        height:10px;
+        margin-right:12px;
+        transform:rotate(45deg);
+        background:var(--gold);
+      }
+      [data-section="home"] .strip span:first-child::before {
+        transform:scale(1.3);
+        clip-path:polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+      }
+      .copy { padding:clamp(14px,3vh,36px) 6%; overflow-wrap:anywhere; }
+      h2 { font-size:clamp(40px,4.2vw,68px); }
+      .copy p { margin:14px 0 26px; font-size:clamp(17px,1.35vw,21px); }
+      dl,dd { margin:0; }
+      dl > div { border-top:1px solid var(--line); padding:15px 0; }
+      dl > div:last-child { padding-bottom:0; }
+      dt { color:#506859; padding-top:3px; letter-spacing:.04em; }
+      dd,.copy p { color:#30483e; }
+      nav { border-top:2px solid; justify-content:space-between; }
+      nav a { gap:12px; padding:24px 0; font-weight:bold; border-top:4px solid transparent; }
+      nav span { padding:4px 8px; background:#e4e7d8; border-radius:4px; }
+      nav a[aria-current] { border-color:var(--ink); }
+      nav a:is(:hover,[aria-current]) span { background:var(--gold); }
+      @media(max-width:1000px) and (min-width:801px) {
+        h1 { font-size:34px; gap:6px; }
+        header p { font-size:13px; padding-left:10px; margin-left:10px; }
+        .socials { gap:0; }
+      }
+      @media(max-width:950px) {
+        .layout { gap:3%; grid-template-columns:1fr 1fr; }
+        nav a { font-size:14px; gap:6px; }
+        .copy { padding:24px; }
+      }
+      @media(min-width:801px) {
+        header { padding-block:clamp(4px, 5vh - 21px, 24px); }
+        nav a { padding-block:clamp(6px, 5vh - 19px, 24px); }
+        .layout { padding-block:clamp(12px, 5vh - 17px, 36px); }
+        .field { max-height:72svh; }
+        .card section:not([hidden]) {
+          display:flex;
+          flex-direction:column;
+          min-height:min(72svh,650px);
+        }
+        .copy { display:flex; flex:1; flex-direction:column; }
+        .contacts { display:flex; flex:1; flex-direction:column; }
+        .contacts a { flex:1; }
+        h2 { font-size:clamp(29px,min(3.6vw,5.4vh),56px); }
+        .copy p { margin:1.3vh 0 2vh; font-size:clamp(16px,2.2vh,20px); }
+        dl > div { padding-block:clamp(6px,1.5vh,16px); }
+      }
+      @media(min-width:801px) and (max-height:740px),
+             (min-width:801px) and (max-width:1100px) and (max-height:850px) {
+        .layout { grid-template-columns:1fr 1.18fr; gap:3%; }
+        .copy { padding:12px 5%; line-height:1.35; }
+        .strip { padding:9px 5%; }
+        .copy p { margin:6px 0 10px; }
+        dl > div { padding-block:7px; }
+      }
+      @media(min-width:801px) and (max-width:1150px) {
+        .layout { grid-template-columns:1fr 1.18fr; gap:3%; }
+      }
+      @media(min-width:801px) and (max-height:620px) {
+        header { padding-block:4px; }
+        nav a { padding-block:6px; }
+        .field { max-height:calc(100svh - 132px); }
+        .layout { grid-template-columns:2fr 3fr; padding-block:8px; }
+        .copy { font-size:15px; padding-block:9px; }
+        .copy p { font-size:14px; margin:0 0 5px; }
+        h2 { font-size:26px; margin-bottom:3px; }
+        .strip { padding-block:6px; }
+        .card section:not([hidden]) { min-height:calc(100svh - 132px); }
+      }
+      @media(min-width:801px) and (max-height:540px) {
+        .layout { grid-template-columns:1fr 2fr; }
+        .copy { line-height:1.25; }
+        dl > div { padding-block:4px; }
+      }
+      [data-section="home"] .intro { display:flow-root; }
+      .headshot {
+        float:right; width:clamp(64px,min(9vw,14vh),132px); aspect-ratio:1;
+        object-fit:cover; object-position:50% 20%; border-radius:50%;
+        margin:0 0 12px 3%; border:1px solid var(--line);
+      }
+      [data-section="home"] h2 { font-size:clamp(25px,min(3.33vw,5.04vh),50px); }
+      @media(max-width:800px) {
+        [data-section="home"] h2 { font-size:clamp(25px,7.3vw,44px); }
+        .headshot { width:23%; }
+      }
+      .portrait {
+        float:right; width:clamp(78px,min(10vw,15vh),146px); aspect-ratio:4/5;
+        object-fit:cover; object-position:50% 30%;
+        border-radius:10px;
+        margin:2px 0 8px 4%; border:1px solid var(--line);
+      }
+      @media(max-width:800px) { .portrait { width:30%; max-width:140px; } }
+      .copy p + p { margin-top:0; }
+      .profile {
+        display:grid;
+        grid-template-columns:1.6fr 1fr auto;
+        row-gap:clamp(12px,2vh,22px);
+        font-size:clamp(14px,1.9vh,16px);
+        line-height:1.35;
+      }
+      .profile > div { padding:0; border:0; }
+      .profile > div:nth-child(-n+3) {
+        padding:10px;
+        background:color-mix(in srgb, var(--ink) 7%, transparent);
+      }
+      .profile > div:first-child { border-radius:8px 0 0 8px; }
+      .profile > div:nth-child(3) { border-radius:0 8px 8px 0; }
+      .profile > div:nth-child(n+4) { grid-column:1 / -1; }
+      .profile > div:last-child dd { text-wrap:balance; }
+      .profile dt { padding:0; font-size:12px; margin-bottom:3px; }
+      .profile > div:nth-child(-n+3) dd { font-weight:bold; color:var(--ink); }
+      @media(min-width:801px) {
+        [data-section="first"] .copy { padding:clamp(10px,2vh,22px) 5%; line-height:1.35; }
+        [data-section="first"] p { font-size:clamp(14px,min(2vh,1.9vw),17px); margin-bottom:clamp(6px,1.2vh,12px); }
+      }
+      @media(min-width:801px) and (max-width:1300px) and (max-height:860px) {
+        [data-section="first"] .copy { padding-block:10px; }
+        .profile { row-gap:10px; }
+      }
+      @media(min-width:801px) and (max-height:720px), (min-width:801px) and (max-width:930px) {
+        [data-section="first"] .copy { padding:7px 4%; line-height:1.25; }
+        .profile { row-gap:6px; line-height:1.25; }
+        .profile > div:nth-child(-n+3) { padding:5px 8px; }
+      }
+      @media(min-width:801px) and (max-height:650px) {
+        [data-section="first"] p { margin-block:4px; }
+      }
+      @media(min-width:801px) and (max-height:580px) {
+        [data-section="first"] .copy { padding:5px 3%; line-height:1.2; }
+        [data-section="first"] p { margin-bottom:4px; }
+        .profile > div { display:flex; align-items:baseline; gap:6px; }
+        .profile dt { margin:0; font-size:11px; }
+      }
+      @media(max-width:800px) {
+        .profile > div:nth-child(-n+3) { padding:8px 5px; }
+        header { flex-wrap:wrap; padding:15px 0; }
+        h1 { font-size:34px; gap:8px; }
+        h1 img { width:34px; height:34px; }
+        header p { order:3; border:0; padding:0; margin:5px 0 0; }
+        .socials { gap:0; }
+        header p { width:100%; font-size:13px; }
+        .layout { grid-template-columns:100%; gap:12px; padding:20px 0 32px; }
+        .field { max-width:490px; margin:auto; max-height:none; }
+        .copy { padding:22px 6%; }
+        .copy p { margin:10px 0 18px; }
+        nav { display:grid; grid-template-columns:1fr 1fr; padding:12px 0; }
+        nav a { padding:10px 0; border:0; }
+        nav span { font-size:11px; padding:4px; }
+        dt { font-size:12px; }
+      }
+      @media(max-width:380px) {
+        h1 { font-size:26px; gap:5px; }
+        .socials a,#theme { width:38px; }
+        .socials svg { width:20px; }
+      }
+    </style>
+  </body>
+</html>
